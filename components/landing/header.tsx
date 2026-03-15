@@ -25,7 +25,7 @@ export function LandingHeader() {
             <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300" />
           </Link>
           <Link
-            href="/dashboard"
+            href="/signup"
             className="text-sm font-semibold text-foreground/70 hover:text-foreground transition-smooth relative group"
           >
             Platform
@@ -41,10 +41,12 @@ export function LandingHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Button variant="ghost" size="sm" className="hidden sm:flex gap-2 font-semibold">
-            Sign In
-          </Button>
-          <Link href="/dashboard">
+         <Button variant="ghost" size="sm" className="hidden sm:flex gap-2 font-semibold" asChild>
+  <Link href="/login">
+    Sign In
+  </Link>
+</Button>
+          <Link href="/signup">
             <Button size="sm" className="gap-2 shadow-elevation-2">
               Get Started
               <ArrowRight className="w-4 h-4" />

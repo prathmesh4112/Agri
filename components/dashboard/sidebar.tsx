@@ -10,34 +10,26 @@ import {
   Home,
   Moon,
   Sun,
+  Sprout,
+  MessageCircle,
+  FlaskConical,
   LogOut,
 } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import { cn } from '@/lib/utils'
+import { Settings } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Button } from '@/components/ui/button'
 
 const navItems = [
-  {
-    name: 'Dashboard',
-    href: '/dashboard',
-    icon: Home,
-  },
-  {
-    name: 'Soil Data',
-    href: '/dashboard/soil-data',
-    icon: Droplets,
-  },
-  {
-    name: 'Crop Analysis',
-    href: '/dashboard/crop-analysis',
-    icon: Leaf,
-  },
-  {
-    name: 'Recommendations',
-    href: '/dashboard/recommendations',
-    icon: FileText,
-  },
+  { name: 'Dashboard', href: '/dashboard', icon: Home },
+  { name: 'Crop Assistant', href: '/dashboard/chatbot', icon: MessageCircle },
+  { name: 'Crop (Sensor)', href: '/dashboard/crop-recommend/sensor', icon: Sprout },
+  { name: 'Crop (Manual)', href: '/dashboard/crop-recommend/manual', icon: FlaskConical },
+  { name: 'Soil Data', href: '/dashboard/soil-data', icon: Droplets },
+  { name: 'Crop Analysis', href: '/dashboard/crop-analysis', icon: Leaf },
+  { name: 'Settings', href: '/dashboard/settings', icon: Settings },
+  { name: 'Recommendations', href: '/dashboard/recommendations', icon: FileText },
 ]
 
 export function Sidebar() {
@@ -52,7 +44,7 @@ export function Sidebar() {
   return (
     <aside className="w-64 border-r border-border bg-gradient-to-b from-sidebar via-sidebar to-sidebar/95 shadow-elevation-1 dark:border-sidebar-border/50 flex flex-col h-full">
       <div className="flex flex-col h-full">
-        {/* Logo Section */}
+        {/* Logo */}
         <div className="p-6 border-b border-sidebar-border">
           <Link href="/dashboard" className="flex items-center gap-3 group">
             <div className="p-2 bg-sidebar-accent/20 rounded-lg group-hover:bg-sidebar-accent/30 transition-smooth">
@@ -73,9 +65,10 @@ export function Sidebar() {
         <nav className="flex-1 px-3 py-6 space-y-1">
           {navItems.map((item) => {
             const Icon = item.icon
-            const isActive = pathname === item.href || 
-                           (pathname.startsWith(item.href) && item.href !== '/dashboard')
-            
+            const isActive =
+              pathname === item.href ||
+              (item.href !== '/dashboard' && pathname.startsWith(item.href))
+
             return (
               <Link
                 key={item.href}
@@ -94,9 +87,8 @@ export function Sidebar() {
           })}
         </nav>
 
-        {/* Footer Section */}
+        {/* Footer */}
         <div className="space-y-3 p-4 border-t border-sidebar-border">
-          {/* Theme Toggle */}
           {mounted && (
             <Button
               variant="outline"
@@ -118,17 +110,19 @@ export function Sidebar() {
             </Button>
           )}
 
-          {/* Logout Button */}
           <Button
-            variant="outline"
-            size="sm"
-            className="w-full justify-start gap-2 bg-sidebar-primary/10 hover:bg-destructive/10 hover:text-destructive border-sidebar-border text-sidebar-foreground"
-          >
-            <LogOut className="w-4 h-4" />
-            <span className="text-xs">Logout</span>
-          </Button>
+  variant="outline"
+  size="sm"
+  onClick={async () => {
+    await fetch('/api/auth/logout', { method: 'POST' })
+    window.location.href = '/login'
+  }}
+  className="w-full justify-start gap-2 bg-sidebar-primary/10 hover:bg-destructive/10 hover:text-destructive border-sidebar-border text-sidebar-foreground"
+>
+  <LogOut className="w-4 h-4" />
+  <span className="text-xs">Logout</span>
+</Button>
 
-          {/* Version Info */}
           <p className="text-xs text-sidebar-foreground/50 text-center pt-2 border-t border-sidebar-border/50">
             Smart Agriculture v1.0
           </p>

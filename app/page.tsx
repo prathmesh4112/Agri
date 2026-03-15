@@ -32,16 +32,16 @@ export default function LandingPage() {
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center pt-6">
-              <Link href="/dashboard" className="group">
+              <Link href="/login" className="group">
                 <Button size="lg" className="gap-2 shadow-elevation-2 hover:shadow-elevation-3 transition-smooth">
-                  <span>View Dashboard</span>
+                  <span>Login Now</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Button>
               </Link>
-              <Link href="/dashboard/crop-analysis" className="group">
+              <Link href="/signup" className="group">
                 <Button size="lg" variant="outline" className="gap-2 border-2 hover:bg-muted transition-smooth bg-transparent">
                   <Camera className="w-4 h-4" />
-                  <span>Analyze Crop</span>
+                  <span>SignUp Now</span>
                 </Button>
               </Link>
             </div>
@@ -113,13 +113,13 @@ export default function LandingPage() {
         <section className="px-6 py-32 md:py-48 bg-gradient-primary text-primary-foreground border-t border-border">
           <div className="max-w-4xl mx-auto text-center space-y-8 animate-fade-in">
             <div className="space-y-4">
-              <h2 className="text-5xl md:text-6xl font-bold text-balance leading-tight">
-                Transform Your Agriculture Operations Today
-              </h2>
-              <p className="text-xl md:text-2xl text-primary-foreground/90 font-medium">
-                Join leading agricultural enterprises leveraging AI for smarter farming decisions and sustainable growth.
-              </p>
-            </div>
+  <h2 className="text-5xl md:text-6xl font-bold text-balance leading-tight text-white">
+    Transform Your Agriculture Operations Today
+  </h2>
+  <p className="text-xl md:text-2xl text-white/90 font-medium">
+    Join leading agricultural enterprises leveraging AI for smarter farming decisions and sustainable growth.
+  </p>
+</div>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/dashboard" className="group">
                 <Button size="lg" variant="secondary" className="gap-2 shadow-elevation-2">

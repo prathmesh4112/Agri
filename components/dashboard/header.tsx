@@ -1,11 +1,41 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import { Bell, Search, Settings, HelpCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar'
+import Link from 'next/link'
+
+interface User {
+  id: number
+  name: string
+  email: string
+  role: string
+}
 
 export function DashboardHeader() {
+  const [user, setUser] = useState<User | null>(null)
+
+  useEffect(() => {
+    fetch('/api/auth/me')
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.user) setUser(data.user)
+      })
+      .catch(() => {})
+  }, [])
+
+  // Get initials from name
+  const getInitials = (name: string) => {
+    return name
+      .split(' ')
+      .map((n) => n[0])
+      .join('')
+      .toUpperCase()
+      .slice(0, 2)
+  }
+
   return (
     <header className="border-b border-border bg-card/50 backdrop-blur supports-[backdrop-filter]:bg-card/30 sticky top-0 z-50">
       <div className="flex items-center justify-between px-8 py-4">
@@ -42,13 +72,15 @@ export function DashboardHeader() {
           </Button>
 
           {/* Settings */}
-          <Button
-            variant="ghost"
-            size="icon"
-            className="hover:bg-muted transition-smooth"
-          >
-            <Settings className="w-5 h-5 text-foreground/70" />
-          </Button>
+          <Link href="/dashboard/settings">
+  <Button
+    variant="ghost"
+    size="icon"
+    className="hover:bg-muted transition-smooth"
+  >
+    <Settings className="w-5 h-5 text-foreground/70" />
+  </Button>
+</Link>
 
           {/* Divider */}
           <div className="w-px h-8 bg-border" />
@@ -57,15 +89,24 @@ export function DashboardHeader() {
           <div className="flex items-center gap-3 pl-2">
             <div className="text-right">
               <p className="text-sm font-semibold text-foreground">
-                Dr. Sarah Johnson
+                {user ? user.name : '...'}
               </p>
               <p className="text-xs text-muted-foreground">
-                Farm Manager
+                {user ? user.role : '...'}
               </p>
             </div>
             <Avatar className="h-10 w-10 border-2 border-primary/20">
-              <AvatarImage src="https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah" alt="User" />
-              <AvatarFallback>SJ</AvatarFallback>
+              <AvatarImage
+                src={
+                  user
+                    ? `https://api.dicebear.com/7.x/avataaars/svg?seed=${user.name}`
+                    : ''
+                }
+                alt={user?.name ?? 'User'}
+              />
+              <AvatarFallback>
+                {user ? getInitials(user.name) : '?'}
+              </AvatarFallback>
             </Avatar>
           </div>
         </div>
